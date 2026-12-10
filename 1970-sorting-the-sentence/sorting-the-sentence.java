@@ -1,22 +1,17 @@
-class Solution 
-{
-    public String sortSentence(String s) 
-    {
-        String a[] = s.split(" ");
-        int n = a.length;
-        String b[] = new String[n];
-        for(int i=0; i<n; i++)
-        {
-            int l = a[i].length();
-            char p = a[i].charAt(l-1);
-            int k = p - '0';
-            b[k-1] = a[i].substring(0,l-1);
+class Solution {
+    public String sortSentence(String s) {
+        String splited[] = s.split(" ");
+        String helper[] = new String[splited.length];
+        StringBuilder ans = new StringBuilder();
+        for(int i=0; i<splited.length; i++){
+            int idx = splited[i].charAt(splited[i].length()-1)-'0'; // getting last digit.
+            helper[idx-1] = splited[i].substring(0,splited[i].length()-1); // removing last digit.
         }
-        String str="";
-        for(int i=0; i<n; i++)
-        {
-            str = str + b[i] + " ";
+        
+        for(int i=0; i<helper.length; i++){
+            ans.append(helper[i]).append(" ");
         }
-        return str.trim();
+        
+        return ans.toString().trim();
     }
 }
