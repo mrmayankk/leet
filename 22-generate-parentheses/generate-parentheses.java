@@ -1,42 +1,32 @@
 class Solution {
-    private List<String> ans = new ArrayList<>();
+    public List<String> generateParenthesis(int n) {
+        
+        List<String> answer = new ArrayList<>();
+        StringBuilder subset = new StringBuilder();
 
-    private void backtrack(StringBuilder s, int open, int close, int n) {
+        dfs(0, 0, n, answer, subset);
 
-        // A complete valid combination is formed
-        if (s.length() == 2 * n) {
-            ans.add(s.toString());
+        return answer;
+    }
+
+    public void dfs(int open, int close, int n, List<String> answer, StringBuilder subset){
+
+        if(open == n && close == n){
+            answer.add(subset.toString());
             return;
         }
 
-        // Add '(' if opening brackets are still available
-        if (open < n) {
-            s.append('(');
+        if(open < n){
+            subset.append('(');
+            dfs(open + 1, close, n, answer, subset);
+            subset.deleteCharAt(subset.length() - 1);
 
-            backtrack(s, open + 1, close, n);
-
-            // Undo the choice
-            s.deleteCharAt(s.length() - 1);
         }
 
-        // Add ')' only when it is safe
-        if (close < open) {
-            s.append(')');
-
-            backtrack(s, open, close + 1, n);
-
-            // Undo the choice
-            s.deleteCharAt(s.length() - 1);
+        if(close < open){
+            subset.append(')');
+            dfs(open, close + 1, n, answer, subset);
+            subset.deleteCharAt(subset.length() - 1);
         }
-    }
-
-    public List<String> generateParenthesis(int n) {
-        ans.clear();
-
-        StringBuilder s = new StringBuilder(2 * n);
-
-        backtrack(s, 0, 0, n);
-
-        return ans;
     }
 }
